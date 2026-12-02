@@ -74,7 +74,7 @@
   /* Brand palette */
   --leonor-cream: #faf9f7;
   --leonor-paper: #ded9cc;
-  --leonor-amber: #b56503;
+  --leonor-amber: #a05903;
   --cocina: #035f4f;
   --comedor: #c4271b;
   --biblioteca: #03667c;
@@ -87,7 +87,7 @@
   --foreground: #2e2a2a;
   --card: #ffffff;
   --card-foreground: #2e2a2a;
-  --primary: #b56503;
+  --primary: #a05903;
   --primary-foreground: #faf9f7;
   --secondary: #ded9cc;
   --secondary-foreground: #2e2a2a;
@@ -96,7 +96,7 @@
   --accent: #ded9cc;
   --accent-foreground: #2e2a2a;
   --border: rgba(46, 42, 42, 0.12);
-  --ring: #b56503;
+  --ring: #a05903;
 }
 
 @layer base {

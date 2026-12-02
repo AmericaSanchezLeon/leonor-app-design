@@ -123,7 +123,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Link
                 key={item.path}
                 to={item.path}
-                className="flex flex-1 flex-col items-center justify-center gap-0.5 text-[10px] transition-colors duration-200"
+                className="flex flex-1 flex-col items-center justify-center gap-0.5 text-[11px] transition-colors duration-200"
                 style={{
                   backgroundColor: active ? `var(${sectionTokenFor(item.id)})` : "transparent",
                   color: active ? "var(--leonor-cream)" : "#2e2a2a",
