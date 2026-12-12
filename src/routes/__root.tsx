@@ -14,6 +14,7 @@ import { LeonorProvider } from "@/lib/leonor-context";
 import { AppShell } from "@/components/AppShell";
 import { RoomLandingLayout } from "@/components/RoomLandingLayout";
 import { DoorIntro } from "@/components/DoorIntro";
+import { getFirebaseAnalytics } from "@/lib/firebase";
 import sleepingCatImg from "@/assets/gato-dormido.png";
 
 const DOOR_INTRO_KEY = "leonor-door-intro-shown";
@@ -141,6 +142,10 @@ function RootShell({ children }: { children: React.ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const [showIntro, setShowIntro] = useState(false);
+
+  useEffect(() => {
+    getFirebaseAnalytics();
+  }, []);
 
   useEffect(() => {
     try {
