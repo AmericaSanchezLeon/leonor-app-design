@@ -61,8 +61,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           it. Each letterbox is only as wide as the actual margin outside
           the 500px column, so on a narrower wide viewport the texture is
           simply cropped short rather than lapping under the center (and on
-          a viewport under 500px the letterbox width collapses to 0). */}
-      <div className="pointer-events-none absolute inset-0 z-[1]" aria-hidden>
+          a viewport under 500px the letterbox width collapses to 0). The
+          wrapper is pinned to the same vertical span as the center column's
+          own content box (below the header, above the nav) — using the
+          full viewport height here instead would give `mask-size: cover`
+          a different box aspect ratio than the center gets, scaling and
+          cropping the same artwork differently on each side. */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-12 z-[1] overflow-hidden"
+        style={{ height: "calc(var(--app-vh, 100dvh) - 112px)" }}
+        aria-hidden
+      >
         <div
           className="absolute left-0 top-0 h-full overflow-hidden"
           style={{ width: "calc(50% - 250px)" }}
