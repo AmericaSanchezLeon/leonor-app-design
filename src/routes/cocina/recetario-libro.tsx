@@ -12,7 +12,7 @@ export const Route = createFileRoute("/cocina/recetario-libro")({
 function RecetarioLibro() {
   return (
     <SectionPageLayout sectionId="cocina" bare>
-      <div className="px-5 py-8 pb-24">
+      <div className="px-5 py-8 pb-24 sm:mx-auto sm:max-w-2xl">
         <img
           src={recetarioBookCover}
           alt={RECETARIO_BOOK.titulo}

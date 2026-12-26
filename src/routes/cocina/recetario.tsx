@@ -21,7 +21,7 @@ function RecetarioBookCard() {
   return (
     <Link
       to="/cocina/recetario-libro"
-      className="group relative flex-1 block"
+      className="group relative flex-1 block sm:aspect-square sm:flex-none"
       aria-label={RECETARIO_BOOK.titulo}
     >
       <img
@@ -52,14 +52,14 @@ function Recetario() {
         >
           {language === "es" ? "Recetario" : "Recipes"}
         </h1>
-        <div className="flex flex-1 flex-col">
+        <div className="flex flex-1 flex-col sm:grid sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {recetas.map((r, i) => (
             <Link
               key={i}
               to="/cocina/receta/$recetaId"
               params={{ recetaId: String(i) }}
               aria-label={r.nombre}
-              className="group relative block flex-1"
+              className="group relative block flex-1 sm:aspect-square sm:flex-none"
             >
               <img
                 src={recetaImg(r.imagen, "thumb")}

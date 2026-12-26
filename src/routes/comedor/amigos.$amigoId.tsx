@@ -17,26 +17,34 @@ function AmigoDetalle() {
   if (!a) throw notFound();
   return (
     <SectionPageLayout sectionId="comedor" bare>
-    <div className="pb-24">
-      <img
-        src={amigoImg(a.imagen, "full")}
-        alt={`Retrato de ${a.amigo}`}
-        width={1000}
-        height={1000}
-        fetchPriority="high"
-        decoding="async"
-        className="aspect-square w-full bg-[var(--section-color)]/10 object-cover"
-      />
-      <div className="px-5 pt-6">
-        <Link to="/comedor/amigos" className="mb-3 inline-flex items-center gap-1 text-xs text-muted-foreground">
-          <ArrowLeft className="h-3 w-3" /> Amigos
-        </Link>
-        <h1 className="font-serif text-3xl leading-tight" style={{ color: "var(--section-color)" }}>
-          {a.amigo}
-        </h1>
-        <p className="mt-4 text-sm leading-relaxed">{language === "es" ? a.es : a.en}</p>
+      <div className="pb-24">
+        <div className="sm:mx-auto sm:max-w-2xl">
+          <img
+            src={amigoImg(a.imagen, "full")}
+            alt={`Retrato de ${a.amigo}`}
+            width={1000}
+            height={1000}
+            fetchPriority="high"
+            decoding="async"
+            className="aspect-square w-full bg-[var(--section-color)]/10 object-cover"
+          />
+          <div className="px-5 pt-6">
+            <Link
+              to="/comedor/amigos"
+              className="mb-3 inline-flex items-center gap-1 text-xs text-muted-foreground"
+            >
+              <ArrowLeft className="h-3 w-3" /> Amigos
+            </Link>
+            <h1
+              className="font-serif text-3xl leading-tight"
+              style={{ color: "var(--section-color)" }}
+            >
+              {a.amigo}
+            </h1>
+            <p className="mt-4 text-sm leading-relaxed">{language === "es" ? a.es : a.en}</p>
+          </div>
+        </div>
       </div>
-    </div>
     </SectionPageLayout>
   );
 }

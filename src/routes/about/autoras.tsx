@@ -68,7 +68,7 @@ function AutorasPage() {
 
   return (
     <SectionPageLayout sectionId="about">
-      <div className="px-5 py-8">
+      <div className="px-5 py-8 sm:mx-auto sm:max-w-2xl">
         <h1
           className="mb-2 text-center font-serif text-3xl"
           style={{ color: "var(--section-color)" }}

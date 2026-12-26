@@ -32,7 +32,7 @@ function AmigosPage() {
         <h1 className="mb-6 px-5 font-serif text-3xl" style={{ color: "var(--section-color)" }}>
           Nuestros Amigos
         </h1>
-        <ul className="grid grid-cols-3 gap-0">
+        <ul className="grid grid-cols-3 gap-0 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7">
           {amigos.map((a, i) => (
             <li key={i}>
               <Link

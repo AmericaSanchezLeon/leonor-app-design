@@ -3,12 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useLeonor, t } from "@/lib/leonor-context";
 import { sectionIcon, type SectionId } from "@/lib/leonor-icons";
 import { useSectionBackground } from "@/lib/use-section-background";
-import {
-  sectionTokenFor,
-  sectionIdFromPath,
-  type SectionContextId,
-} from "@/lib/use-section-context";
-import { RoomIllustrationBg } from "@/components/RoomIllustrationBg";
+import { sectionTokenFor, type SectionContextId } from "@/lib/use-section-context";
 import logoUrl from "@/assets/leonorapp-logo.svg";
 
 const navItems: { path: string; id: SectionContextId; label_es: string; label_en: string }[] = [
@@ -47,96 +42,63 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     };
   }, [pathname]);
 
-  const sectionId = sectionIdFromPath(pathname);
-
   return (
     <div
       className="relative min-h-screen w-full overflow-x-hidden transition-[background-image] duration-700"
       style={{ backgroundImage: gradient }}
     >
-      {/* Landscape/wide-viewport letterboxes: duplicate the center column's
-          own texture into the side margins (fixed to the same 500px scale
-          it renders at in the center), anchored flush against the center
-          column so they pick up where it leaves off instead of overlapping
-          it. Each letterbox is only as wide as the actual margin outside
-          the 500px column, so on a narrower wide viewport the texture is
-          simply cropped short rather than lapping under the center (and on
-          a viewport under 500px the letterbox width collapses to 0). */}
-      <div className="pointer-events-none absolute inset-0 z-[1]" aria-hidden>
-        <div
-          className="absolute left-0 top-0 h-full overflow-hidden"
-          style={{ width: "calc(50% - 250px)" }}
-        >
-          <div className="absolute right-0 top-0 h-full w-[500px]">
-            <RoomIllustrationBg sectionId={sectionId} />
-          </div>
-        </div>
-        <div
-          className="absolute right-0 top-0 h-full overflow-hidden"
-          style={{ width: "calc(50% - 250px)" }}
-        >
-          <div className="absolute left-0 top-0 h-full w-[500px]">
-            <RoomIllustrationBg sectionId={sectionId} />
-          </div>
-        </div>
-      </div>
-      <div
-        className="relative mx-auto min-h-screen w-full max-w-[500px] shadow-2xl"
-        style={{ backgroundImage: gradient }}
+      {/* Header */}
+      <header
+        className="fixed top-0 left-0 z-30 flex h-12 w-full items-center justify-between border-b border-[var(--border)] px-5 backdrop-blur-md"
+        style={{ backgroundColor: "var(--header-bg)" }}
       >
-        {/* Header */}
-        <header
-          className="fixed top-0 left-1/2 z-30 flex h-12 w-full max-w-[500px] -translate-x-1/2 items-center justify-between border-b border-[var(--border)] px-5 backdrop-blur-md"
-          style={{ backgroundColor: "var(--header-bg)" }}
-        >
-          <Link to="/" aria-label="Leonorapp" className="flex items-center gap-2">
-            <img src={logoUrl} alt="" className="h-7 w-auto" />
-            <span
-              className="text-xl leading-none"
-              style={{ fontFamily: "var(--font-h1)", color: "var(--foreground)" }}
-            >
-              Leonorapp
-            </span>
-          </Link>
-          <button
-            onClick={() => setLanguage(language === "es" ? "en" : "es")}
-            aria-label={t("Cambiar idioma", "Switch language", language)}
-            className="rounded-full border px-3 py-1 text-xs font-semibold tracking-wide transition-opacity hover:opacity-70"
-            style={{ color: "var(--foreground)", borderColor: "var(--border)" }}
+        <Link to="/" aria-label="Leonorapp" className="flex items-center gap-2">
+          <img src={logoUrl} alt="" className="h-7 w-auto" />
+          <span
+            className="text-xl leading-none"
+            style={{ fontFamily: "var(--font-h1)", color: "var(--foreground)" }}
           >
-            {language === "es" ? "EN" : "ES"}
-          </button>
-        </header>
-
-        {/* Page content */}
-        <main className="min-h-screen pt-12 pb-16">{children}</main>
-
-        {/* Bottom nav */}
-        <nav
-          className="fixed bottom-0 left-1/2 z-30 flex h-16 w-full max-w-[500px] -translate-x-1/2 items-stretch shadow-[0_-4px_20px_rgba(0,0,0,0.08)]"
-          style={{ backgroundColor: "var(--leonor-cream)" }}
+            Leonorapp
+          </span>
+        </Link>
+        <button
+          onClick={() => setLanguage(language === "es" ? "en" : "es")}
+          aria-label={t("Cambiar idioma", "Switch language", language)}
+          className="rounded-full border px-3 py-1 text-xs font-semibold tracking-wide transition-opacity hover:opacity-70"
+          style={{ color: "var(--foreground)", borderColor: "var(--border)" }}
         >
-          {navItems.map((item) => {
-            const active = isActive(item.path);
-            const Icon = sectionIcon[item.id as SectionId];
-            return (
-              <Link
-                key={item.path}
-                to={item.path}
-                className="flex flex-1 flex-col items-center justify-center gap-0.5 text-[11px] transition-colors duration-200"
-                style={{
-                  backgroundColor: active ? `var(${sectionTokenFor(item.id)})` : "transparent",
-                  color: active ? "var(--leonor-cream)" : "#2e2a2a",
-                  fontWeight: active ? 600 : 400,
-                }}
-              >
-                <Icon size={18} strokeWidth={1.75} />
-                <span>{t(item.label_es, item.label_en, language)}</span>
-              </Link>
-            );
-          })}
-        </nav>
-      </div>
+          {language === "es" ? "EN" : "ES"}
+        </button>
+      </header>
+
+      {/* Page content */}
+      <main className="min-h-screen pt-12 pb-16">{children}</main>
+
+      {/* Bottom nav */}
+      <nav
+        className="fixed bottom-0 left-0 z-30 flex h-16 w-full items-stretch shadow-[0_-4px_20px_rgba(0,0,0,0.08)]"
+        style={{ backgroundColor: "var(--leonor-cream)" }}
+      >
+        {navItems.map((item) => {
+          const active = isActive(item.path);
+          const Icon = sectionIcon[item.id as SectionId];
+          return (
+            <Link
+              key={item.path}
+              to={item.path}
+              className="flex flex-1 flex-col items-center justify-center gap-0.5 text-[11px] transition-colors duration-200"
+              style={{
+                backgroundColor: active ? `var(${sectionTokenFor(item.id)})` : "transparent",
+                color: active ? "var(--leonor-cream)" : "#2e2a2a",
+                fontWeight: active ? 600 : 400,
+              }}
+            >
+              <Icon size={18} strokeWidth={1.75} />
+              <span>{t(item.label_es, item.label_en, language)}</span>
+            </Link>
+          );
+        })}
+      </nav>
     </div>
   );
 }
