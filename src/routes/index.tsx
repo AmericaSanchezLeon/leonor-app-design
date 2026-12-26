@@ -29,9 +29,9 @@ function HomePage() {
 
   return (
     <RoomLandingLayout sectionId="home" dialogueDefaultOpen>
-      <div className="relative flex flex-1 flex-col items-center justify-center px-4">
+      <div className="relative flex flex-1 flex-col items-center justify-center px-4 pb-60">
         <div className="text-center">
-          <h1 className="text-4xl leading-tight">
+          <h1 className="text-5xl leading-tight">
             {t(
               "Bienvenidos a la Casa Estudio Leonora Carrington",
               "Welcome to the Leonora Carrington Casa Estudio",
