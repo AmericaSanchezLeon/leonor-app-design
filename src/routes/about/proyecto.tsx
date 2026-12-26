@@ -13,7 +13,7 @@ function ProyectoPage() {
   const sections = about.Link1 ?? [];
   return (
     <SectionPageLayout sectionId="about">
-      <div className="px-5 py-8">
+      <div className="px-5 py-8 sm:mx-auto sm:max-w-2xl">
         <h1 className="mb-6 font-serif text-3xl" style={{ color: "var(--section-color)" }}>
           {language === "es"
             ? "Alquimia, tecnología y vida cotidiana"

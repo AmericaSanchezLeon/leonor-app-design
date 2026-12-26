@@ -18,13 +18,16 @@ function MapasPage() {
 
   return (
     <SectionPageLayout sectionId="comedor" dialogueSectionId="comedor_rutas">
-      <div className="px-5 py-8">
+      <div className="px-5 py-8 sm:mx-auto sm:max-w-2xl">
         <h1 className="mb-6 font-serif text-3xl" style={{ color: "var(--section-color)" }}>
           {language === "es" ? "Rutas de Leonora" : "Leonora's Routes"}
         </h1>
 
         {/* Tabs de estado */}
-        <div className="flex border-b" style={{ borderColor: "color-mix(in srgb, var(--section-color) 30%, transparent)" }}>
+        <div
+          className="flex border-b"
+          style={{ borderColor: "color-mix(in srgb, var(--section-color) 30%, transparent)" }}
+        >
           {rutas.map((r) => {
             const active = r.estado === estadoActivo;
             return (
@@ -46,7 +49,10 @@ function MapasPage() {
 
         {rutaActiva && (
           <section className="mt-6">
-            <h2 className="font-serif text-xl leading-tight" style={{ color: "var(--section-color)" }}>
+            <h2
+              className="font-serif text-xl leading-tight"
+              style={{ color: "var(--section-color)" }}
+            >
               {language === "es" ? rutaActiva.title_es : rutaActiva.title_en}
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
